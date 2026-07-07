@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fogcutter</title>
+<meta name="description" content="A decision prosthetic for foggy brains. Decide tonight; the morning starts itself.">
+<meta name="theme-color" content="#14110C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fogcutter">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script>
+try { if (localStorage.getItem('fogcutter-theme') === 'light') document.documentElement.classList.add('fc-light'); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="fc-app" id="app">
+  <div class="chips">
+    <div class="chip" id="chip-manual" data-act="manual" role="button" tabindex="0">? MANUAL</div>
+    <div class="chip" data-act="invert" role="button" tabindex="0">INVERT</div>
+  </div>
+  <div id="screen" class="screen"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <nav id="nav" class="nav">
+    <div class="tab" data-act="nav" data-to="tonight" role="button" tabindex="0">TONIGHT</div>
+    <div class="tab" data-act="nav" data-to="morning" role="button" tabindex="0">MORNING</div>
+    <div class="tab" data-act="nav" data-to="stall" role="button" tabindex="0">STALL</div>
+    <div class="tab" data-act="nav" data-to="triage" role="button" tabindex="0">TRIAGE</div>
+  </nav>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

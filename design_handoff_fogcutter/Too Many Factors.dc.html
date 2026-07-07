@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;600;700;900&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<style>
+html{background:#16130F}
+body{margin:0;background:#16130F;font-family:'Archivo',system-ui,sans-serif}
+a{color:#D8A93F;text-decoration:none}
+a:hover{color:#F0C660}
+.dv-turn{padding:44px 48px 36px;border-bottom:1px solid rgba(255,255,255,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+.dv-tid{font:600 10px 'IBM Plex Mono',monospace;padding:3px 7px;background:#EDE6D8;color:#16130F;border-radius:4px;text-decoration:none}
+.dv-tid:hover{color:#16130F}
+.dv-tname{font:600 13px/1.2 'Archivo',sans-serif;color:#EDE6D8}
+.dv-opts{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px 'IBM Plex Mono',monospace;padding:3px 7px;background:rgba(255,255,255,.14);color:#F2EDE3;border-radius:5px;text-decoration:none}
+.dv-oid:hover{color:#FFF}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 'Archivo',sans-serif;color:rgba(255,255,255,.6)}
+.dv-card{max-width:100%;border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 16px 44px rgba(0,0,0,.5);overflow:hidden}
+.dv-opt:target .dv-oid{background:#D8A93F;color:#16130F}
+.dv-next{margin:24px 0 0;font:12px/1.6 'Archivo',sans-serif;color:rgba(255,255,255,.5)}
+@keyframes dcSweep{to{transform:rotate(360deg)}}
+@keyframes dcPulse{0%{transform:rotate(45deg) scale(.35);opacity:.85}100%{transform:rotate(45deg) scale(1.7);opacity:0}}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t5">
+  <div class="dv-thd"><a class="dv-tid" href="#t5">5</a><span class="dv-tname">More of <a class="dv-oid" href="#4a">4a</a> — the one-line morning, three ways</span></div>
+
+  <div class="dv-opts">
+
+    <!-- 5a AUTO-IGNITION -->
+    <div class="dv-opt" id="5a" data-screen-label="5a Morning: Auto-Ignition">
+      <div class="dv-olabel"><a class="dv-oid" href="#5a">5a</a>Auto-ignition — it starts whether you tap or not</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402,874">
+        <div style="min-height:100%;background:#14110C;color:#F2EDE2;padding:74px 26px 60px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Archivo',sans-serif">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(242,237,226,.45)">TUE 07:20</div>
+
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+            <div style="font:400 88px/1 'Anton',sans-serif;color:#FF4F00;letter-spacing:.01em">0:47</div>
+            <div style="font:400 38px/1.1 'Anton',sans-serif">SEND<br>THE VISA<br>APPLICATION</div>
+            <div style="font:400 12px/1.8 'IBM Plex Mono',monospace;color:rgba(242,237,226,.6)">The timer opens the form for you at zero.<br>You don&rsquo;t have to start. You have to stop it.</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="background:linear-gradient(180deg,#FF7A33 0%,#F04E00 50%,#DD4000 100%);color:#14110C;border:1px solid #B93600;border-radius:10px;min-height:64px;display:flex;align-items:center;justify-content:center;font:400 22px/1 'Anton',sans-serif;letter-spacing:.06em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.5)">GO NOW INSTEAD</div>
+            <div style="text-align:center;font:400 10px/1.5 'IBM Plex Mono',monospace;color:rgba(242,237,226,.35)">HOLD 3s TO CANCEL. CANCELS ARE COUNTED.</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 5b PAPER -->
+    <div class="dv-opt" id="5b" data-screen-label="5b Morning: Paper">
+      <div class="dv-olabel"><a class="dv-oid" href="#5b">5b</a>Paper — the same line, printed quiet</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="min-height:100%;background:#F5F1E6;color:#1B1710;padding:74px 28px 60px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Archivo',sans-serif">
+          <div style="display:flex;justify-content:space-between;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(27,23,16,.45)"><span>TUESDAY</span><span>N&deg; 1 OF 3</span></div>
+
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
+            <div style="width:44px;border-top:3px solid #FF4F00"></div>
+            <div style="font:italic 400 40px/1.18 'Bodoni Moda',serif">Send the visa application.</div>
+            <div style="font:400 10.5px/1.7 'IBM Plex Mono',monospace;color:rgba(27,23,16,.5)">DECIDED 21:42 LAST NIGHT.<br>NOTHING ELSE IS ON THIS PAGE ON PURPOSE.</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="background:linear-gradient(180deg,#FF7A33 0%,#F04E00 50%,#DD4000 100%);color:#FBF9F4;border:1px solid #B93600;border-radius:10px;min-height:60px;display:flex;align-items:center;justify-content:center;font:400 20px/1 'Anton',sans-serif;letter-spacing:.06em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(27,23,16,.25)">BEGIN &middot; 2 MIN</div>
+            <div style="text-align:center;font:italic 400 12px/1.5 'Bodoni Moda',serif;color:rgba(27,23,16,.45)">Turn the page when it&rsquo;s done.</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 5c NOTE TO SELF -->
+    <div class="dv-opt" id="5c" data-screen-label="5c Morning: Note to Self">
+      <div class="dv-olabel"><a class="dv-oid" href="#5c">5c</a>Note to self — clear-you talks to fog-you</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402,874">
+        <div style="min-height:100%;background:#14110C;color:#F2EDE2;padding:74px 26px 60px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Archivo',sans-serif">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(242,237,226,.45)">TUE 07:20 &middot; FROM LAST NIGHT</div>
+
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+            <div style="font:400 34px/1.12 'Anton',sans-serif">SEND THE VISA<br>APPLICATION</div>
+            <div style="border-left:2px solid #FF4F00;padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px">
+              <div style="font:italic 400 17px/1.5 'Bodoni Moda',serif;color:rgba(242,237,226,.85)">&ldquo;It&rsquo;s twenty minutes and the deadline is Friday. Don&rsquo;t reread it, just attach and send.&rdquo;</div>
+              <div style="font:500 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(242,237,226,.45)">— YOU, 21:42, CLEAR-HEADED</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="background:linear-gradient(180deg,#FF7A33 0%,#F04E00 50%,#DD4000 100%);color:#14110C;border:1px solid #B93600;border-radius:10px;min-height:64px;display:flex;align-items:center;justify-content:center;font:400 22px/1 'Anton',sans-serif;letter-spacing:.06em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.5)">DO WHAT SHE SAID</div>
+            <div style="text-align:center;font:400 10px/1.5 'IBM Plex Mono',monospace;color:rgba(242,237,226,.35)">RECORDED WITH TONIGHT&rsquo;S LOCK. 10 SECONDS, VOICE OR TEXT.</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+  </div>
+
+  <p class="dv-next">Try next: &ldquo;combine <a class="dv-oid" href="#5a">5a</a>&rsquo;s countdown with <a class="dv-oid" href="#5c">5c</a>&rsquo;s note&rdquo; &middot; &ldquo;make <a class="dv-oid" href="#5a">5a</a> tick for real&rdquo; &middot; &ldquo;the tonight screen in <a class="dv-oid" href="#5b">5b</a>&rsquo;s paper style&rdquo;</p>
+</section>
+
+<section class="dv-turn" id="t4">
+  <div class="dv-thd"><a class="dv-tid" href="#t4">4</a><span class="dv-tname">Morning screen riffs — three bets on how <a class="dv-oid" href="#3c">3c</a> should greet the fog</span></div>
+
+  <div class="dv-opts">
+
+    <!-- 4a LOCKSCREEN -->
+    <div class="dv-opt" id="4a" data-screen-label="4a Morning: One Line">
+      <div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>One line — nothing exists but the task</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402,874">
+        <div style="min-height:100%;background:#14110C;color:#F2EDE2;padding:74px 26px 60px;box-sizing:border-box;display:flex;flex-direction:column;font-family:'Archivo',sans-serif">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(242,237,226,.45)">TUE 07:20</div>
+
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
+            <div style="width:14px;height:14px;background:#FF4F00;transform:rotate(45deg)"></div>
+            <div style="font:400 46px/1.08 'Anton',sans-serif">SEND<br>THE VISA<br>APPLICATION</div>
+            <div style="font:italic 400 15px/1.5 'Bodoni Moda',serif;color:rgba(242,237,226,.55)">Decided last night. Not up for debate.</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="background:linear-gradient(180deg,#FF7A33 0%,#F04E00 50%,#DD4000 100%);color:#14110C;border:1px solid #B93600;border-radius:10px;min-height:64px;display:flex;align-items:center;justify-content:center;font:400 22px/1 'Anton',sans-serif;letter-spacing:.06em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.5)">BEGIN &middot; 2 MIN</div>
+            <div style="text-align:center;font:400 10px/1.5 'IBM Plex Mono',monospace;color:rgba(242,237,226,.35)">SWIPE DOWN FOR THE OTHER TWO. THEY CAN WAIT.</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 4b FOG GAUGE -->
+    <div class="dv-opt" id="4b" data-screen-label="4b Morning: Fog Gauge">
+      <div class="dv-olabel"><a class="dv-oid" href="#4b">4b</a>Fog gauge — the task shrinks to fit the weather</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="min-height:100%;background:linear-gradient(180deg,#E8E4DA 0%,#F2EDE2 45%);color:#1B1710;padding:74px 22px 60px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;font-family:'Archivo',sans-serif">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,16,.55)">TUE 07:20 &middot; FIRST QUESTION, ONLY QUESTION</div>
+          <div style="font:400 28px/1.1 'Anton',sans-serif">HOW THICK IS IT<br>THIS MORNING?</div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#FFFDF8,#F3EDDE);border:1px solid rgba(27,23,16,.35);border-radius:10px;padding:16px;box-shadow:inset 0 1px 0 #FFF,0 2px 4px rgba(27,23,16,.15)">
+            <div style="display:flex;justify-content:space-between;font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(27,23,16,.55)"><span>CLEAR</span><span>HAZY</span><span>SOUP</span></div>
+            <div style="position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#D8E6D2,#EAD9A8,#C9C2B4);border:1px solid rgba(27,23,16,.3);box-shadow:inset 0 1px 2px rgba(27,23,16,.2)">
+              <div style="position:absolute;left:62%;top:-7px;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#FFFDF8,#E8E1D0);border:1px solid rgba(27,23,16,.5);box-shadow:inset 0 1px 0 #FFF,0 2px 4px rgba(27,23,16,.35)"></div>
+            </div>
+            <div style="font:400 9.5px/1.4 'IBM Plex Mono',monospace;color:rgba(27,23,16,.5)">NO WRONG ANSWER. THE PLAN RESIZES; IT NEVER REOPENS.</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+            <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#FF4F00">HAZY &rarr; THE 10-MINUTE CUT</div>
+            <div style="background:linear-gradient(180deg,#FFFDF8,#F5EFE1);border:2px solid #1B1710;border-radius:12px;padding:20px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 1px 0 #FFF,0 4px 8px rgba(27,23,16,.22)">
+              <div style="font:400 24px/1.15 'Anton',sans-serif">FILL PAGE ONE OF THE VISA FORM</div>
+              <div style="display:flex;gap:14px;font:400 9.5px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.55)">
+                <span style="text-decoration:line-through">CLEAR: SEND IT ALL</span>
+                <span style="color:#1B1710;font-weight:600">HAZY: PAGE ONE</span>
+                <span>SOUP: OPEN THE FOLDER</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+            <div style="background:linear-gradient(180deg,#FF7A33 0%,#F04E00 50%,#DD4000 100%);color:#FBF9F4;border:1px solid #B93600;border-radius:10px;min-height:60px;display:flex;align-items:center;justify-content:center;font:400 21px/1 'Anton',sans-serif;letter-spacing:.05em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(27,23,16,.3)">START THE HAZY CUT</div>
+            <div style="text-align:center;font:400 9.5px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.45)">ANY CUT COUNTS AS DONE. THE STREAK DOESN&rsquo;T CARE WHICH.</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 4c RUNWAY -->
+    <div class="dv-opt" id="4c" data-screen-label="4c Morning: Runway">
+      <div class="dv-olabel"><a class="dv-oid" href="#4c">4c</a>Runway — the day as a strip, now lit up</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="min-height:100%;background:linear-gradient(180deg,#FCE9D4 0%,#F2EDE2 34%);color:#1B1710;padding:74px 22px 60px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;font-family:'Archivo',sans-serif">
+          <div style="display:flex;justify-content:space-between;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,16,.55)"><span>TUE &middot; RUNWAY</span><span>LOCKED 21:42</span></div>
+          <div style="font:400 30px/1.1 'Anton',sans-serif">THREE LIGHTS.<br>ONE IS ON.</div>
+
+          <div style="display:grid;grid-template-columns:26px 1fr;gap:0 14px">
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#FF7A33,#E04300);border:1px solid #B93600;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 12px rgba(255,79,0,.55)"></div>
+              <div style="flex:1;width:2px;background:rgba(27,23,16,.25)"></div>
+            </div>
+            <div style="background:linear-gradient(180deg,#FFFDF8,#F5EFE1);border:2px solid #1B1710;border-radius:12px;padding:18px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 1px 0 #FFF,0 4px 8px rgba(27,23,16,.22)">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+                <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#FF4F00">NOW &middot; MORNING</div>
+                <div style="font:500 9px/1 'IBM Plex Mono',monospace;color:rgba(27,23,16,.45)">2 MIN TO START</div>
+              </div>
+              <div style="font:400 23px/1.15 'Anton',sans-serif">SEND THE VISA APPLICATION</div>
+              <div style="background:linear-gradient(180deg,#FF7A33 0%,#F04E00 50%,#DD4000 100%);color:#FBF9F4;border:1px solid #B93600;border-radius:9px;min-height:50px;display:flex;align-items:center;justify-content:center;font:400 18px/1 'Anton',sans-serif;letter-spacing:.05em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 5px rgba(27,23,16,.3)">BEGIN</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div style="width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#FFFDF8,#E4DCC8);border:1px solid rgba(27,23,16,.4);box-shadow:inset 0 1px 0 #FFF"></div>
+              <div style="flex:1;width:2px;background:rgba(27,23,16,.2)"></div>
+            </div>
+            <div style="border:1px solid rgba(27,23,16,.3);background:linear-gradient(180deg,rgba(255,253,248,.6),rgba(27,23,16,.02));border-radius:9px;padding:13px 16px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 3px rgba(27,23,16,.12)">
+              <div style="font:500 8.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,16,.5);margin-bottom:5px">MIDDAY &middot; DARK UNTIL NOW IS DONE</div>
+              <div style="font:400 14px/1.3 'Archivo',sans-serif;color:rgba(27,23,16,.6)">Call the pharmacy</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div style="width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#FFFDF8,#E4DCC8);border:1px solid rgba(27,23,16,.4);box-shadow:inset 0 1px 0 #FFF"></div>
+              <div></div>
+            </div>
+            <div style="border:1px solid rgba(27,23,16,.3);background:linear-gradient(180deg,rgba(255,253,248,.6),rgba(27,23,16,.02));border-radius:9px;padding:13px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 3px rgba(27,23,16,.12)">
+              <div style="font:500 8.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,16,.5);margin-bottom:5px">EVENING</div>
+              <div style="font:400 14px/1.3 'Archivo',sans-serif;color:rgba(27,23,16,.6)">20 minutes: tidy the desk</div>
+            </div>
+          </div>
+
+          <div style="margin-top:auto;text-align:center;font:italic 400 13px/1.5 'Bodoni Moda',serif;color:rgba(27,23,16,.55)">The runway only ever lights one lamp.</div>
+        </div>
+      </x-import>
+    </div>
+
+  </div>
+
+  <p class="dv-next">Try next: &ldquo;merge <a class="dv-oid" href="#4b">4b</a>&rsquo;s fog gauge into <a class="dv-oid" href="#4c">4c</a>&rdquo; &middot; &ldquo;make <a class="dv-oid" href="#4a">4a</a> interactive&rdquo; &middot; &ldquo;evening companion screen for <a class="dv-oid" href="#4b">4b</a>&rdquo;</p>
+</section>
+
+<section class="dv-turn" id="t3">
+  <div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">FOGCUTTER — <a class="dv-oid" href="#2a">2a</a> as an app: one screen per rule</span></div>
+
+  <div class="dv-opts">
+
+    <!-- 3a CONCEPT SHEET -->
+    <div class="dv-opt" id="3a" data-screen-label="3a Fogcutter Concept">
+      <div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Concept sheet</div>
+      <div class="dv-card" style="width:560px">
+        <div style="background:#F2EDE2;color:#1B1710;display:flex;flex-direction:column">
+          <div style="padding:28px 30px 22px;display:flex;flex-direction:column;gap:16px">
+            <div style="position:relative;display:inline-block">
+              <div style="position:absolute;left:-8px;right:180px;top:52%;height:14px;background:#FF4F00;transform:rotate(-2deg)"></div>
+              <div style="position:relative;font:400 58px/1 'Anton',sans-serif;letter-spacing:.01em">FOGCUTTER</div>
+            </div>
+            <div style="font:italic 400 16px/1.5 'Bodoni Moda',serif;color:rgba(27,23,16,.85)">A decision prosthetic for foggy brains. It doesn&rsquo;t help you decide — it makes sure deciding already happened.</div>
+          </div>
+
+          <div style="border-top:2px solid #1B1710;border-bottom:2px solid #1B1710;padding:16px 30px;display:flex;flex-direction:column;gap:10px">
+            <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#FF4F00">THE LOOP</div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div style="border:2px solid #1B1710;padding:8px 10px;font:700 10.5px/1 'Archivo',sans-serif">TONIGHT<span style="color:#FF4F00">&nbsp;R2</span></div>
+              <div style="font:400 14px/1 'IBM Plex Mono',monospace">&rarr;</div>
+              <div style="border:2px solid #1B1710;padding:8px 10px;font:700 10.5px/1 'Archivo',sans-serif">MORNING<span style="color:#FF4F00">&nbsp;R1</span></div>
+              <div style="font:400 14px/1 'IBM Plex Mono',monospace">&rarr;</div>
+              <div style="border:2px solid #1B1710;padding:8px 10px;font:700 10.5px/1 'Archivo',sans-serif">STALL<span style="color:#FF4F00">&nbsp;R3</span></div>
+              <div style="font:400 14px/1 'IBM Plex Mono',monospace">&rarr;</div>
+              <div style="border:2px solid #1B1710;padding:8px 10px;font:700 10.5px/1 'Archivo',sans-serif">TRIAGE<span style="color:#FF4F00">&nbsp;R4</span></div>
+            </div>
+            <div style="font:400 9.5px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.65)">TRIAGE FEEDS TONIGHT. THE LOOP CLOSES DAILY. FOG-HOURS EXECUTE; THEY NEVER DELIBERATE.</div>
+          </div>
+
+          <div style="padding:18px 30px 24px;display:flex;flex-direction:column;gap:12px">
+            <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#FF4F00">DESIGN PRINCIPLES</div>
+            <div style="display:flex;flex-direction:column;gap:7px;font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(27,23,16,.85)">
+              <div>01&nbsp;&nbsp;NEVER MORE THAN THREE OPTIONS ON ANY SCREEN.</div>
+              <div>02&nbsp;&nbsp;EXACTLY ONE ORANGE THING PER SCREEN — THE NEXT ACTION.</div>
+              <div>03&nbsp;&nbsp;TIMERS END DECISIONS. NOTHING EVER STARTS A LIST.</div>
+              <div>04&nbsp;&nbsp;&ldquo;LET DIE&rdquo; IS A FEATURE. THE GRAVEYARD PROVES NOTHING HAPPENED.</div>
+              <div>05&nbsp;&nbsp;SUCCESS METRIC: TIME-TO-FIRST-ACTION, NOT TASKS COMPLETED.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px dashed rgba(27,23,16,.4);padding-top:12px;font:400 10px/1.4 'IBM Plex Mono',monospace">
+              <span>SCREENS:</span><a class="dv-oid" href="#3b">3b</a><span>tonight</span><a class="dv-oid" href="#3c">3c</a><span>morning</span><a class="dv-oid" href="#3d">3d</a><span>stall</span><a class="dv-oid" href="#3e">3e</a><span>triage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3b TONIGHT -->
+    <div class="dv-opt" id="3b" data-screen-label="3b Tonight Screen">
+      <div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>Tonight — R2, the clear window decides</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402,874">
+        <div style="min-height:100%;background:#14110C;color:#F2EDE2;padding:74px 22px 60px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;font-family:'Archivo',sans-serif">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#FF4F00">CLEAR WINDOW &middot; 21:40</div>
+          <div style="font:400 32px/1.1 'Anton',sans-serif">TOMORROW,<br>DECIDED TONIGHT.</div>
+
+          <div style="background:rgba(242,237,226,.08);border:1px solid rgba(242,237,226,.25);padding:16px;display:flex;flex-direction:column;gap:8px">
+            <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(242,237,226,.6)">THE SORTING QUESTION</div>
+            <div style="font:italic 400 17px/1.35 'Bodoni Moda',serif">What dies without care tomorrow?</div>
+            <div style="display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#FBF7EC,#EAE3D2);color:#14110C;border:1px solid rgba(0,0,0,.5);border-radius:9px;padding:12px 14px;min-height:44px;box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 4px rgba(0,0,0,.4)">
+              <div style="width:10px;height:10px;background:#FF4F00;transform:rotate(45deg);flex:none"></div>
+              <div style="font:600 14px/1.3 'Archivo',sans-serif">The visa application</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:12px;border:1px solid rgba(242,237,226,.28);background:linear-gradient(180deg,rgba(242,237,226,.11),rgba(242,237,226,.04));border-radius:9px;padding:14px 16px;min-height:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.4)">
+              <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(242,237,226,.6);width:58px;flex:none">MORNING</div>
+              <div style="font:400 14px/1.3 'Archivo',sans-serif;flex:1">Send the visa application</div>
+              <div style="font:400 10px/1 'IBM Plex Mono',monospace;color:rgba(242,237,226,.45)">SWAP&nbsp;(2)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;border:1px solid rgba(242,237,226,.28);background:linear-gradient(180deg,rgba(242,237,226,.11),rgba(242,237,226,.04));border-radius:9px;padding:14px 16px;min-height:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.4)">
+              <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(242,237,226,.6);width:58px;flex:none">MIDDAY</div>
+              <div style="font:400 14px/1.3 'Archivo',sans-serif;flex:1">Call the pharmacy</div>
+              <div style="font:400 10px/1 'IBM Plex Mono',monospace;color:rgba(242,237,226,.45)">SWAP&nbsp;(2)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;border:1px solid rgba(242,237,226,.28);background:linear-gradient(180deg,rgba(242,237,226,.11),rgba(242,237,226,.04));border-radius:9px;padding:14px 16px;min-height:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.4)">
+              <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(242,237,226,.6);width:58px;flex:none">EVENING</div>
+              <div style="font:400 14px/1.3 'Archivo',sans-serif;flex:1">20 minutes: tidy the desk</div>
+              <div style="font:400 10px/1 'IBM Plex Mono',monospace;color:rgba(242,237,226,.45)">SWAP&nbsp;(2)</div>
+            </div>
+          </div>
+
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+            <div style="background:linear-gradient(180deg,#FF7A33 0%,#F04E00 50%,#DD4000 100%);color:#14110C;border:1px solid #B93600;border-radius:9px;min-height:58px;display:flex;align-items:center;justify-content:center;font:400 20px/1 'Anton',sans-serif;letter-spacing:.06em;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 5px rgba(0,0,0,.45)" style-active="transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 2px rgba(0,0,0,.4)">LOCK TOMORROW</div>
+            <div style="font:400 10px/1.5 'IBM Plex Mono',monospace;color:rgba(242,237,226,.5);text-align:center">LOCKS AT MIDNIGHT. FOG-YOU CANNOT REOPEN IT.</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 3c MORNING -->
+    <div class="dv-opt" id="3c" data-screen-label="3c Morning Screen">
+      <div class="dv-olabel"><a class="dv-oid" href="#3c">3c</a>Morning — R1, fog mode executes</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="min-height:100%;background:linear-gradient(180deg,#FBF9F4 0%,#F2EDE2 40%);color:#1B1710;padding:74px 22px 60px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;font-family:'Archivo',sans-serif">
+          <div style="display:flex;justify-content:space-between;gap:10px;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,16,.55)">
+            <span>FOG MODE &middot; TUE 07:20</span><span>1 OF 3</span>
+          </div>
+          <div style="font:italic 400 18px/1.4 'Bodoni Moda',serif;color:rgba(27,23,16,.75)">Tomorrow was decided last night.<br>There is nothing to choose.</div>
+
+          <div style="margin-top:26px;background:linear-gradient(180deg,#FFFDF8,#F5EFE1);border:2px solid #1B1710;border-radius:12px;padding:26px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 1px 0 #FFF,0 4px 8px rgba(27,23,16,.22)">
+            <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.22em;color:#FF4F00">START</div>
+            <div style="font:400 30px/1.15 'Anton',sans-serif">SEND THE VISA APPLICATION</div>
+            <div style="font:400 10.5px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.55)">PRE-DECIDED 21:42, BY A CLEARER YOU.</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto">
+            <div style="background:linear-gradient(180deg,#FF7A33 0%,#F04E00 50%,#DD4000 100%);color:#FBF9F4;border:1px solid #B93600;border-radius:10px;min-height:72px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(27,23,16,.3);font:400 24px/1 'Anton',sans-serif;letter-spacing:.05em">BEGIN &middot; 2 MIN</div>
+            <div style="display:flex;justify-content:space-between;font:400 10px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.5)">
+              <span style="text-decoration:underline">SWAP (2 LEFT)</span><span>EVERYTHING ELSE IS LOCKED UNTIL THIS STARTS</span>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 3d STALL BREAKER -->
+    <div class="dv-opt" id="3d" data-screen-label="3d Stall Breaker Screen">
+      <div class="dv-olabel"><a class="dv-oid" href="#3d">3d</a>Stall breaker — R3, the timer decides</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="min-height:100%;background:#F2EDE2;color:#1B1710;padding:74px 22px 60px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;font-family:'Archivo',sans-serif">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,16,.55)">STALL DETECTED &middot; CLOCK RUNNING</div>
+
+          <div style="display:flex;justify-content:center;padding:8px 0">
+            <div style="position:relative;width:170px;height:170px;border-radius:50%;background:conic-gradient(#FF4F00 0 68%,rgba(27,23,16,.12) 68% 100%)">
+              <div style="position:absolute;inset:12px;border-radius:50%;background:#F2EDE2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+                <div style="font:400 44px/1 'Anton',sans-serif">1:24</div>
+                <div style="font:500 8.5px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(27,23,16,.55)">UNTIL IT&rsquo;S DECIDED</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="border:2px solid #FF4F00;background:linear-gradient(180deg,#FFFDF8,#FBEFE2);border-radius:9px;padding:16px;display:flex;align-items:center;gap:12px;min-height:44px;box-shadow:inset 0 1px 0 #FFF,0 3px 6px rgba(255,79,0,.3)">
+              <div style="font:400 16px/1.3 'Archivo',sans-serif;font-weight:600;flex:1">Email the landlord now</div>
+              <div style="background:#FF4F00;color:#FBF9F4;font:600 9px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;padding:5px 8px;border-radius:5px">LEADING</div>
+            </div>
+            <div style="border:1px solid rgba(27,23,16,.35);background:linear-gradient(180deg,rgba(255,253,248,.7),rgba(27,23,16,.03));border-radius:9px;padding:16px;display:flex;align-items:center;min-height:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(27,23,16,.18)">
+              <div style="font:400 16px/1.3 'Archivo',sans-serif;color:rgba(27,23,16,.75)">Draft it, send tomorrow</div>
+            </div>
+          </div>
+          <div style="font:400 10px/1.6 'IBM Plex Mono',monospace;color:rgba(27,23,16,.55);text-align:center">TAP TO CHANGE THE LEADER. WHEN THE CLOCK ENDS, THE LEADER WINS.<br>NO NEW OPTIONS CAN BE ADDED.</div>
+
+          <div style="margin-top:auto;display:flex;align-items:center;gap:12px;border-top:1px dashed rgba(27,23,16,.35);padding-top:16px">
+            <div style="width:44px;height:44px;border-radius:50%;border:2.5px solid #1B1710;display:flex;align-items:center;justify-content:center;flex:none"><div style="width:8px;height:8px;border-radius:50%;background:#1B1710"></div></div>
+            <div style="flex:1">
+              <div style="font:700 13px/1.3 'Archivo',sans-serif">Dead even? Flip.</div>
+              <div style="font:400 10px/1.45 'IBM Plex Mono',monospace;color:rgba(27,23,16,.55)">WHILE IT SPINS, NOTICE THE FLINCH. THAT&rsquo;S YOUR ANSWER.</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 3e TRIAGE -->
+    <div class="dv-opt" id="3e" data-screen-label="3e Triage Screen">
+      <div class="dv-olabel"><a class="dv-oid" href="#3e">3e</a>Triage — R4, one sorting question</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="min-height:100%;background:#F2EDE2;color:#1B1710;padding:74px 22px 60px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;font-family:'Archivo',sans-serif">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,16,.55)">TRIAGE &middot; 6 UNSORTED</div>
+          <div style="font:400 26px/1.15 'Anton',sans-serif">WHAT DIES WITHOUT<br>CARE TODAY?</div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font:600 9px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#FF4F00">DIES TODAY &middot; MAX 3</div>
+            <div style="background:#FFFDF8;border:2px solid #1B1710;background-image:linear-gradient(180deg,#FFFDF8,#F3EDDE);border-radius:9px;padding:14px 16px;font:600 14px/1.3 'Archivo',sans-serif;min-height:44px;box-sizing:border-box;box-shadow:inset 0 1px 0 #FFF,0 3px 6px rgba(27,23,16,.25);display:flex;align-items:center">Refill the prescription</div>
+            <div style="background:#FFFDF8;border:2px solid #1B1710;background-image:linear-gradient(180deg,#FFFDF8,#F3EDDE);border-radius:9px;padding:14px 16px;font:600 14px/1.3 'Archivo',sans-serif;min-height:44px;box-sizing:border-box;box-shadow:inset 0 1px 0 #FFF,0 3px 6px rgba(27,23,16,.25);display:flex;align-items:center">Reply to the school form</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font:600 9px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(27,23,16,.55)">CAN WAIT</div>
+            <div style="border:1px solid rgba(27,23,16,.3);background:linear-gradient(180deg,rgba(255,253,248,.6),rgba(27,23,16,.02));border-radius:9px;padding:12px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 3px rgba(27,23,16,.14);font:400 13px/1.3 'Archivo',sans-serif;color:rgba(27,23,16,.75);min-height:44px;box-sizing:border-box;display:flex;align-items:center">Compare phone plans</div>
+            <div style="border:1px solid rgba(27,23,16,.3);background:linear-gradient(180deg,rgba(255,253,248,.6),rgba(27,23,16,.02));border-radius:9px;padding:12px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 3px rgba(27,23,16,.14);font:400 13px/1.3 'Archivo',sans-serif;color:rgba(27,23,16,.75);min-height:44px;box-sizing:border-box;display:flex;align-items:center">Pick a birthday gift</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font:600 9px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(27,23,16,.4)">LET DIE</div>
+            <div style="border:1px dashed rgba(27,23,16,.35);border-radius:9px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;box-sizing:border-box">
+              <div style="font:italic 400 13px/1.3 'Bodoni Moda',serif;color:rgba(27,23,16,.6)">34 things let die so far.</div>
+              <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:rgba(27,23,16,.5)">NOTHING HAPPENED.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:auto;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#FFFDF8,#F6F0E2);border:1px solid rgba(27,23,16,.35);border-radius:9px;padding:14px 16px;min-height:52px;box-shadow:inset 0 1px 0 #FFF,0 2px 4px rgba(27,23,16,.15);box-sizing:border-box">
+            <div style="width:10px;height:10px;background:#FF4F00;transform:rotate(45deg);flex:none"></div>
+            <div style="font:400 13px/1.3 'Archivo',sans-serif;color:rgba(27,23,16,.45)">Dump anything here — sorting is one tap.</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+  </div>
+
+  <p class="dv-next">Try next: &ldquo;make <a class="dv-oid" href="#3c">3c</a> and <a class="dv-oid" href="#3d">3d</a> fully interactive&rdquo; &middot; &ldquo;3 name/wordmark alternatives for <a class="dv-oid" href="#3a">3a</a>&rdquo; &middot; &ldquo;riff 3 variants of the morning screen&rdquo;</p>
+</section>
+
+<section class="dv-turn" id="t2">
+  <div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">The CDS cut — <a class="dv-oid" href="#1a">1a</a> + <a class="dv-oid" href="#1c">1c</a> + <a class="dv-oid" href="#1e">1e</a> + <a class="dv-oid" href="#1g">1g</a> fused for Cognitive Disengagement Syndrome</span></div>
+
+  <div class="dv-opts">
+    <div class="dv-opt" id="2a" data-screen-label="2a CDS Protocol">
+      <div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Combination — the low-bandwidth protocol</div>
+      <div class="dv-card" style="width:560px">
+        <div style="background:#F2EDE2;color:#1B1710;display:flex;flex-direction:column">
+          <div style="padding:26px 28px 20px;display:flex;flex-direction:column;gap:14px">
+            <div style="font:500 9px/1.5 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(27,23,16,.75)">COGNITIVE DISENGAGEMENT SYNDROME &middot; FORMERLY &ldquo;SLUGGISH COGNITIVE TEMPO&rdquo; &middot; RENAMED 2022</div>
+            <div style="font:400 44px/1 'Anton',sans-serif">DECIDING<br>THROUGH <span style="color:#FF4F00">FOG</span></div>
+            <div style="font:italic 400 14px/1.5 'Bodoni Moda',serif;color:rgba(27,23,16,.8)">Daydreaming, mental fog, slowed tempo — the decision problem isn&rsquo;t choosing badly. It&rsquo;s not starting at all.</div>
+          </div>
+
+          <div style="border-top:2px solid #1B1710;border-bottom:2px solid #1B1710;display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:44px 120px 1fr;gap:12px;align-items:center;padding:12px 28px;border-bottom:1px dashed rgba(27,23,16,.35)">
+              <a class="dv-oid" href="#1a" style="background:#1B1710;color:#F2EDE2;text-align:center">1a</a>
+              <div style="font:700 10.5px/1.3 'Archivo',sans-serif;letter-spacing:.04em">THE STALL</div>
+              <div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(27,23,16,.8)">Initiation failure is Buridan&rsquo;s ledger balancing. It isn&rsquo;t laziness — symmetry must be broken on purpose.</div>
+            </div>
+            <div style="display:grid;grid-template-columns:44px 120px 1fr;gap:12px;align-items:center;padding:12px 28px;border-bottom:1px dashed rgba(27,23,16,.35)">
+              <a class="dv-oid" href="#1c" style="background:#1B1710;color:#F2EDE2;text-align:center">1c</a>
+              <div style="font:700 10.5px/1.3 'Archivo',sans-serif;letter-spacing:.04em">COST PER BIT</div>
+              <div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(27,23,16,.8)">CDS runs with slowed processing — every alternative costs more than baseline. Cutting options pays double.</div>
+            </div>
+            <div style="display:grid;grid-template-columns:44px 120px 1fr;gap:12px;align-items:center;padding:12px 28px;border-bottom:1px dashed rgba(27,23,16,.35)">
+              <a class="dv-oid" href="#1e" style="background:#1B1710;color:#F2EDE2;text-align:center">1e</a>
+              <div style="font:700 10.5px/1.3 'Archivo',sans-serif;letter-spacing:.04em">FOG IS A BUDGET</div>
+              <div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(27,23,16,.8)">Decisions made in fog are borrowed at interest. Spend choices in clear windows; coast on defaults otherwise.</div>
+            </div>
+            <div style="display:grid;grid-template-columns:44px 120px 1fr;gap:12px;align-items:center;padding:12px 28px">
+              <a class="dv-oid" href="#1g" style="background:#1B1710;color:#F2EDE2;text-align:center">1g</a>
+              <div style="font:700 10.5px/1.3 'Archivo',sans-serif;letter-spacing:.04em">EXTERNAL IGNITION</div>
+              <div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(27,23,16,.8)">Willpower can&rsquo;t start the engine; procedure can. Timers, defaults and one sorting question act from outside.</div>
+            </div>
+          </div>
+
+          <div style="padding:20px 28px 24px;display:flex;flex-direction:column;gap:10px">
+            <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#FF4F00">PROTOCOL &middot; FOUR RULES</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="border:2px solid #1B1710;padding:12px;display:flex;flex-direction:column;gap:6px">
+                <div style="font:400 20px/1 'Anton',sans-serif;color:#FF4F00">R1</div>
+                <div style="font:700 11px/1.3 'Archivo',sans-serif">THREE OPTIONS, NEVER MORE</div>
+                <div style="font:400 9.5px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.75)">Hick&rsquo;s discount for slow processors: anything past three gets pre-filtered out of sight.</div>
+              </div>
+              <div style="border:2px solid #1B1710;padding:12px;display:flex;flex-direction:column;gap:6px">
+                <div style="font:400 20px/1 'Anton',sans-serif;color:#FF4F00">R2</div>
+                <div style="font:700 11px/1.3 'Archivo',sans-serif">PRE-DECIDE IN CLEAR WINDOWS</div>
+                <div style="font:400 9.5px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.75)">Tonight&rsquo;s list is tomorrow&rsquo;s default. Fog-hours execute; they never deliberate.</div>
+              </div>
+              <div style="border:2px solid #1B1710;padding:12px;display:flex;flex-direction:column;gap:6px">
+                <div style="font:400 20px/1 'Anton',sans-serif;color:#FF4F00">R3</div>
+                <div style="font:700 11px/1.3 'Archivo',sans-serif">THE TIMER STARTS, NOT YOU</div>
+                <div style="font:400 9.5px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.75)">Two-minute clock; when it rings the leading option wins. Stalled dead even? Spin the coin, hear the flinch.</div>
+              </div>
+              <div style="border:2px solid #1B1710;padding:12px;display:flex;flex-direction:column;gap:6px">
+                <div style="font:400 20px/1 'Anton',sans-serif;color:#FF4F00">R4</div>
+                <div style="font:700 11px/1.3 'Archivo',sans-serif">ONE SORTING QUESTION</div>
+                <div style="font:400 9.5px/1.5 'IBM Plex Mono',monospace;color:rgba(27,23,16,.75)">Larrey&rsquo;s triage, domesticated: &ldquo;what dies without care today?&rdquo; Everything else queues.</div>
+              </div>
+            </div>
+
+            <sc-if value="{{ showFootnotes }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:5px;font:400 9.5px/1.55 'IBM Plex Mono',monospace;color:rgba(27,23,16,.65);border-top:1px dashed rgba(27,23,16,.4);padding-top:10px;margin-top:4px">
+                <div>BECKER ET AL., 2022 — international work group renames sluggish cognitive tempo to CDS.</div>
+                <div>BARKLEY, 2013 — CDS is dissociable from ADHD inattention; linked to slowed processing and internalizing symptoms.</div>
+                <div>DESIGN HEURISTICS, NOT CLINICAL TREATMENT.</div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="dv-next">Try next: &ldquo;turn <a class="dv-oid" href="#2a">2a</a> into an app concept&rdquo; &middot; &ldquo;sketch the app&rsquo;s home screen around R1&ndash;R4&rdquo; &middot; &ldquo;make a morning-fog version of <a class="dv-oid" href="#1g">1g</a>&rdquo;</p>
+</section>
+
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">The literature of too many factors — seven posters, seven visual systems</span></div>
+
+  <div style="max-width:780px;margin:0 0 26px;font:400 10.5px/1.7 'IBM Plex Mono',monospace;color:rgba(255,255,255,.55)">
+    BRIEF — survey "deciding under too many factors" from antiquity to critical systems; each poster = one chapter, one committed aesthetic.<br>
+    ASSUMPTIONS — numbers marked illustrative are; contested findings carry on-poster fine print. Footnotes + motion toggle in Tweaks.
+  </div>
+
+  <div class="dv-opts">
+
+    <!-- ============ 1a BURIDAN ============ -->
+    <div class="dv-opt" id="1a" data-screen-label="1a Buridan's Ass">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Antiquity — perfect symmetry is fatal</div>
+      <div class="dv-card" style="width:460px">
+        <div style="background:#EEE8DB;color:#191309;padding:30px 30px 24px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;gap:12px;font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#191309">
+            <span>ATHENS, c. 350 BC</span><span>PARIS, c. 1340</span>
+          </div>
+          <div style="font:italic 700 46px/1.02 'Bodoni Moda',serif;text-align:center;margin:2px 0 0">Buridan&rsquo;s Ass</div>
+          <div style="font:italic 400 14px/1.4 'Bodoni Moda',serif;text-align:center;color:rgba(25,19,9,.75)">the first model of overchoice</div>
+
+          <div style="position:relative;height:190px;border-top:1px solid #191309;border-bottom:1px solid #191309">
+            <div style="position:absolute;left:50%;top:0;bottom:0;width:0;border-left:1px dashed rgba(25,19,9,.5)"></div>
+            <div style="position:absolute;left:14%;top:50%;width:66px;height:66px;margin-top:-33px;border-radius:50%;background:#B08728;border:2px solid #191309"></div>
+            <div style="position:absolute;right:14%;top:50%;width:66px;height:66px;margin-top:-33px;border-radius:50%;background:#B08728;border:2px solid #191309"></div>
+            {{ buridanPulse }}
+            <div style="position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;background:#191309;transform:rotate(45deg)"></div>
+            <div style="position:absolute;left:14%;bottom:8px;width:66px;text-align:center;font:500 8.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em">HAY&nbsp;A</div>
+            <div style="position:absolute;right:14%;bottom:8px;width:66px;text-align:center;font:500 8.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em">HAY&nbsp;B</div>
+            <div style="position:absolute;left:50%;top:10px;transform:translateX(-50%);font:500 8.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;background:#EEE8DB;padding:0 6px">REASONS:&nbsp;EQUAL</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div style="font:400 11.5px/1.6 'Bodoni Moda',serif;text-align:right">Aristotle, <span style="font-style:italic">On the Heavens</span> — a man equally hungry and thirsty, fixed midway between food and drink, cannot move at all.</div>
+            <div style="font:400 11.5px/1.6 'Bodoni Moda',serif;text-align:left">Pinned on Jean Buridan by his mockers — a donkey set between two identical bales weighs them forever, and starves.</div>
+          </div>
+
+          <div style="font:italic 400 15px/1.5 'Bodoni Moda',serif;text-align:center;border-top:1px solid rgba(25,19,9,.3);padding-top:14px">Every reason for is matched by a reason against.<br>The ledger balances; the animal dies.</div>
+
+          <sc-if value="{{ showFootnotes }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:5px;font:400 9.5px/1.55 'IBM Plex Mono',monospace;color:rgba(25,19,9,.72);border-top:1px dashed rgba(25,19,9,.35);padding-top:10px">
+              <div>FREDKIN&rsquo;S PARADOX — the more equal the options, the less the outcome matters, and the longer we deliberate.</div>
+              <div>DAMASIO, 1994 — patients with flat emotion deliberate endlessly over two lunch dates. Pure reason has no tiebreaker.</div>
+              <div>THE OTHER ANCIENT ANSWER — Gordium, 333 BC: Alexander does not untie the knot.</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1b JAM ============ -->
+    <div class="dv-opt" id="1b" data-screen-label="1b The Jam Study">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Choice overload — supermarket pop</div>
+      <div class="dv-card" style="width:460px">
+        <div style="background:#FFD23F;color:#14100C;padding:26px 26px 22px;display:flex;flex-direction:column;gap:16px">
+          <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.18em">DRAEGER&rsquo;S MARKET, MENLO PARK &middot; 2000</div>
+          <div style="font:400 46px/0.98 'Anton',sans-serif;letter-spacing:.01em">TWENTY-FOUR<br>JAMS</div>
+
+          <div style="border:2px solid #14100C;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px">
+              <div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div>
+              <div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div>
+              <div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="aspect-ratio:1;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:10px;font:600 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.08em">
+              <span>TABLE A &middot; 24 FLAVORS</span><span>STOPPED 60% &middot; BOUGHT 3%</span>
+            </div>
+          </div>
+
+          <div style="border:2px solid #14100C;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;background:#FFF6DC">
+            <div style="display:flex;gap:12px;justify-content:center">
+              <div style="width:34px;height:34px;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="width:34px;height:34px;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="width:34px;height:34px;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="width:34px;height:34px;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="width:34px;height:34px;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div><div style="width:34px;height:34px;border-radius:50%;background:#E3362B;border:2px solid #14100C"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:10px;font:600 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.08em">
+              <span>TABLE B &middot; 6 FLAVORS</span><span>STOPPED 40% &middot; BOUGHT 30%</span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="position:relative;width:96px;height:96px;flex:none">
+              <div style="position:absolute;inset:10px;background:#E3362B;transform:rotate(45deg)"></div>
+              <div style="position:absolute;inset:10px;background:#E3362B"></div>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 34px/1 'Anton',sans-serif;color:#FFD23F">&times;10</div>
+            </div>
+            <div style="font:700 15px/1.35 'Archivo',sans-serif">A quarter of the jams,<br>ten times the buyers.
+              <div style="font:400 9.5px/1.5 'IBM Plex Mono',monospace;margin-top:6px;color:rgba(20,16,12,.75)">IYENGAR &amp; LEPPER, J. PERSONALITY &amp; SOCIAL PSYCH., 2000</div>
+            </div>
+          </div>
+
+          <sc-if value="{{ showFootnotes }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:5px;font:400 9.5px/1.55 'IBM Plex Mono',monospace;color:rgba(20,16,12,.78);border-top:2px solid #14100C;padding-top:10px">
+              <div>TOFFLER COINS &ldquo;OVERCHOICE&rdquo; &mdash; FUTURE SHOCK, 1970.</div>
+              <div>SCHWARTZ, 2004 — maximizers land better outcomes and feel worse about them.</div>
+              <div>CHERNEV ET AL., 2015 META-ANALYSIS — overload bites when options are complex, preferences uncertain, goals unclear. Exactly when it hurts.</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1c HICK ============ -->
+    <div class="dv-opt" id="1c" data-screen-label="1c Hick's Law">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Hick&rsquo;s law — human-factors lab panel</div>
+      <div class="dv-card" style="width:450px">
+        <div style="background:#D6D0C0;color:#2A2A24;padding:24px;display:flex;flex-direction:column;gap:14px">
+          <div style="position:relative;border:1px solid rgba(42,42,36,.5);background:#CCC6B4;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)">
+            <div style="position:absolute;left:6px;top:6px;width:5px;height:5px;border-radius:50%;background:#8F8A79;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)"></div>
+            <div style="position:absolute;right:6px;top:6px;width:5px;height:5px;border-radius:50%;background:#8F8A79;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)"></div>
+            <div style="position:absolute;left:6px;bottom:6px;width:5px;height:5px;border-radius:50%;background:#8F8A79;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)"></div>
+            <div style="position:absolute;right:6px;bottom:6px;width:5px;height:5px;border-radius:50%;background:#8F8A79;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)"></div>
+            <div style="font:500 8.5px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;text-align:center">HUMAN FACTORS LABORATORY &middot; APPARATUS N&deg;4 &middot; 1952</div>
+            <div style="font:800 26px/1.1 'Archivo',sans-serif;text-align:center;margin-top:8px">The mind pays per bit.</div>
+            <div style="font:500 13px/1 'IBM Plex Mono',monospace;text-align:center;margin-top:10px;background:#2A2A24;color:#D6D0C0;display:inline-block;padding:7px 12px;border-radius:2px;margin-left:50%;transform:translateX(-50%)">RT&nbsp;=&nbsp;a&nbsp;+&nbsp;b&nbsp;&middot;&nbsp;log&#8322;(n&nbsp;+&nbsp;1)</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:grid;grid-template-columns:52px 1fr 76px;align-items:center;gap:10px">
+              <div style="font:500 9.5px/1 'IBM Plex Mono',monospace">N&nbsp;=&nbsp;2</div>
+              <div style="display:flex;gap:5px"><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div></div>
+              <div style="font:600 9.5px/1 'IBM Plex Mono',monospace;text-align:right">&asymp;&nbsp;320&nbsp;MS</div>
+            </div>
+            <div style="display:grid;grid-template-columns:52px 1fr 76px;align-items:center;gap:10px">
+              <div style="font:500 9.5px/1 'IBM Plex Mono',monospace">N&nbsp;=&nbsp;4</div>
+              <div style="display:flex;gap:5px"><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div></div>
+              <div style="font:600 9.5px/1 'IBM Plex Mono',monospace;text-align:right">&asymp;&nbsp;470&nbsp;MS</div>
+            </div>
+            <div style="display:grid;grid-template-columns:52px 1fr 76px;align-items:center;gap:10px">
+              <div style="font:500 9.5px/1 'IBM Plex Mono',monospace">N&nbsp;=&nbsp;8</div>
+              <div style="display:flex;gap:5px"><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:15px;height:15px;border-radius:3px;background:#EFEAD8;border:1px solid #2A2A24"></div></div>
+              <div style="font:600 9.5px/1 'IBM Plex Mono',monospace;text-align:right">&asymp;&nbsp;620&nbsp;MS</div>
+            </div>
+            <div style="display:grid;grid-template-columns:52px 1fr 76px;align-items:center;gap:10px">
+              <div style="font:500 9.5px/1 'IBM Plex Mono',monospace">N&nbsp;=&nbsp;16</div>
+              <div style="display:flex;gap:2px"><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div><div style="width:11px;height:11px;border-radius:2px;background:#EFEAD8;border:1px solid #2A2A24"></div></div>
+              <div style="font:600 9.5px/1 'IBM Plex Mono',monospace;text-align:right;color:#B33A26">&asymp;&nbsp;770&nbsp;MS</div>
+            </div>
+            <div style="font:400 8.5px/1 'IBM Plex Mono',monospace;color:rgba(42,42,36,.6);text-align:right">ILLUSTRATIVE, b &asymp; 150 MS / BIT</div>
+          </div>
+
+          <svg viewBox="0 0 390 132" style="width:100%;display:block;background:#CCC6B4;border:1px solid rgba(42,42,36,.5)">
+            <line x1="30" y1="110" x2="372" y2="110" stroke="#2A2A24" stroke-width="1"></line>
+            <line x1="30" y1="12" x2="30" y2="110" stroke="#2A2A24" stroke-width="1"></line>
+            <polyline points="30,108 70,78 110,62 150,52 190,45 230,40 270,36 310,31 355,28" fill="none" stroke="#2A2A24" stroke-width="2"></polyline>
+            <circle cx="70" cy="78" r="3.5" fill="#B33A26"></circle>
+            <circle cx="150" cy="52" r="3.5" fill="#B33A26"></circle>
+            <circle cx="230" cy="40" r="3.5" fill="#B33A26"></circle>
+            <circle cx="310" cy="31" r="3.5" fill="#B33A26"></circle>
+            <text x="70" y="124" font-family="IBM Plex Mono, monospace" font-size="8" fill="#2A2A24" text-anchor="middle">2</text>
+            <text x="150" y="124" font-family="IBM Plex Mono, monospace" font-size="8" fill="#2A2A24" text-anchor="middle">4</text>
+            <text x="230" y="124" font-family="IBM Plex Mono, monospace" font-size="8" fill="#2A2A24" text-anchor="middle">8</text>
+            <text x="310" y="124" font-family="IBM Plex Mono, monospace" font-size="8" fill="#2A2A24" text-anchor="middle">16</text>
+            <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="8" fill="#2A2A24">RT</text>
+            <text x="360" y="124" font-family="IBM Plex Mono, monospace" font-size="8" fill="#2A2A24" text-anchor="end">N</text>
+          </svg>
+
+          <div style="font:400 12px/1.6 'Archivo',sans-serif">Merkel notices it in 1885; Hick (1952) and Hyman (1953) make it law: every doubling of the alternatives buys a fixed delay. Choice is metered like bandwidth.</div>
+
+          <sc-if value="{{ showFootnotes }}" hint-placeholder-val="{{ true }}">
+            <div style="font:400 9.5px/1.55 'IBM Plex Mono',monospace;color:rgba(42,42,36,.75);border-top:1px dashed rgba(42,42,36,.4);padding-top:10px">MILLER, 1956 — working memory holds 7&plusmn;2 chunks. COWAN, 2001 — closer to 4. Every factor past four is standing room only.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1d OODA ============ -->
+    <div class="dv-opt" id="1d" data-screen-label="1d OODA Loop">
+      <div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Tempo — fighter-pilot HUD</div>
+      <div class="dv-card" style="width:490px">
+        <div style="position:relative;background:#061109;color:#3BF07D;padding:26px;display:flex;flex-direction:column;gap:16px;overflow:hidden">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(59,240,125,.045) 0 1px,transparent 1px 4px);pointer-events:none"></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:rgba(59,240,125,.75)">
+            <span>USAF &middot; KOREA 1951</span><span>&ldquo;PATTERNS OF CONFLICT&rdquo; &middot; 1976</span>
+          </div>
+          <div style="font:400 32px/1.05 'Anton',sans-serif;letter-spacing:.02em;color:#3BF07D">INSIDE THE OTHER<br>MAN&rsquo;S LOOP</div>
+
+          <div style="display:flex;justify-content:center;padding:6px 0">
+            <div style="position:relative;width:250px;height:250px">
+              <div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(59,240,125,.55);overflow:hidden">
+                <div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(59,240,125,.06) 0 60%,rgba(59,240,125,.12) 100%)"></div>
+                {{ radarSweep }}
+              </div>
+              <div style="position:absolute;inset:32px;border-radius:50%;border:1px dashed rgba(59,240,125,.35)"></div>
+              <div style="position:absolute;inset:70px;border-radius:50%;border:1px dashed rgba(59,240,125,.25)"></div>
+              <div style="position:absolute;left:50%;top:0;bottom:0;width:0;border-left:1px solid rgba(59,240,125,.18)"></div>
+              <div style="position:absolute;top:50%;left:0;right:0;height:0;border-top:1px solid rgba(59,240,125,.18)"></div>
+              <div style="position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#3BF07D"></div>
+              <div style="position:absolute;left:50%;top:-7px;transform:translateX(-50%);font:600 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;background:#061109;padding:0 6px">OBSERVE</div>
+              <div style="position:absolute;right:-14px;top:50%;transform:translateY(-50%) rotate(90deg);font:600 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;background:#061109;padding:0 6px">ORIENT</div>
+              <div style="position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font:600 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;background:#061109;padding:0 6px">DECIDE</div>
+              <div style="position:absolute;left:-14px;top:50%;transform:translateY(-50%) rotate(-90deg);font:600 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;background:#061109;padding:0 6px">ACT</div>
+            </div>
+          </div>
+
+          <div style="font:400 11.5px/1.65 'IBM Plex Mono',monospace;color:rgba(220,255,232,.92)">BOYD, GUN-CAMERA EVIDENCE — the F-86 climbed worse than the MiG-15, but transitioned faster and its pilot saw more. Kill ratios went lopsided. Whoever cycles the loop faster makes the other side&rsquo;s picture of the world obsolete.</div>
+          <div style="font:400 11.5px/1.65 'IBM Plex Mono',monospace;color:rgba(220,255,232,.92)">KLEIN, 1993 — fireground commanders do not compare options. Eight times in ten they recognize one workable move, simulate it, act. Deliberation is for novices.</div>
+
+          <sc-if value="{{ showFootnotes }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:5px;font:400 9.5px/1.55 'IBM Plex Mono',monospace;color:rgba(59,240,125,.7);border-top:1px dashed rgba(59,240,125,.4);padding-top:10px">
+              <div>POWELL&rsquo;S 40&ndash;70 RULE — act past 40% of the information and before 70%. After that, you are late.</div>
+              <div>LARREY, 1790s — battlefield triage: every factor collapsed into one question, sorted by it, regardless of rank.</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1e HUNGRY JUDGE ============ -->
+    <div class="dv-opt" id="1e" data-screen-label="1e Decision Fatigue">
+      <div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Decision fatigue — the brutal chart</div>
+      <div class="dv-card" style="width:520px">
+        <div style="background:#0E0C0B;color:#F4EFE8;padding:28px;display:flex;flex-direction:column;gap:16px">
+          <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:rgba(244,239,232,.65)">PNAS &middot; 2011 &middot; 1,112 PAROLE HEARINGS &middot; 8 JUDGES &middot; 10 MONTHS</div>
+          <div style="font:400 54px/0.98 'Anton',sans-serif">THE <span style="color:#E23B2E">HUNGRY</span> JUDGE</div>
+
+          <svg viewBox="0 0 460 250" style="width:100%;display:block">
+            <line x1="34" y1="45" x2="440" y2="45" stroke="#F4EFE8" stroke-width="0.6" stroke-dasharray="2,5" opacity="0.4"></line>
+            <line x1="34" y1="215" x2="440" y2="215" stroke="#F4EFE8" stroke-width="1"></line>
+            <text x="28" y="48" font-family="IBM Plex Mono, monospace" font-size="9" fill="#F4EFE8" text-anchor="end">65%</text>
+            <text x="28" y="218" font-family="IBM Plex Mono, monospace" font-size="9" fill="#F4EFE8" text-anchor="end">0%</text>
+            <path d="M40,45 L90,120 L150,205 L150,215 L40,215 Z" fill="#E23B2E" opacity="0.22"></path>
+            <path d="M166,45 L220,125 L280,208 L280,215 L166,215 Z" fill="#E23B2E" opacity="0.22"></path>
+            <path d="M296,45 L350,130 L420,210 L420,215 L296,215 Z" fill="#E23B2E" opacity="0.22"></path>
+            <polyline points="40,45 90,120 150,205" fill="none" stroke="#E23B2E" stroke-width="2.5"></polyline>
+            <polyline points="166,45 220,125 280,208" fill="none" stroke="#E23B2E" stroke-width="2.5"></polyline>
+            <polyline points="296,45 350,130 420,210" fill="none" stroke="#E23B2E" stroke-width="2.5"></polyline>
+            <line x1="158" y1="30" x2="158" y2="215" stroke="#F4EFE8" stroke-width="1" stroke-dasharray="3,4" opacity="0.55"></line>
+            <line x1="288" y1="30" x2="288" y2="215" stroke="#F4EFE8" stroke-width="1" stroke-dasharray="3,4" opacity="0.55"></line>
+            <text x="158" y="22" font-family="IBM Plex Mono, monospace" font-size="9" fill="#F4EFE8" text-anchor="middle" letter-spacing="2">MEAL</text>
+            <text x="288" y="22" font-family="IBM Plex Mono, monospace" font-size="9" fill="#F4EFE8" text-anchor="middle" letter-spacing="2">MEAL</text>
+            <text x="237" y="240" font-family="IBM Plex Mono, monospace" font-size="9" fill="#F4EFE8" text-anchor="middle" opacity="0.65">ORDER OF CASES →</text>
+          </svg>
+
+          <div style="font:400 11px/1.6 'IBM Plex Mono',monospace;color:rgba(244,239,232,.85)">Share of favorable rulings by order of appearance: &asymp;65% after each food break, falling toward zero before the next. — DANZIGER, LEVAV &amp; AVNAIM-PESSO</div>
+          <div style="font:400 12px/1.6 'Archivo',sans-serif;color:rgba(244,239,232,.92)">Baumeister, 1998: after resisting fresh cookies, subjects abandoned puzzles twice as fast. Willpower spends like a currency — and every weighed factor is a purchase.</div>
+
+          <sc-if value="{{ showFootnotes }}" hint-placeholder-val="{{ true }}">
+            <div style="font:400 9.5px/1.55 'IBM Plex Mono',monospace;color:rgba(244,239,232,.55);border-top:1px dashed rgba(244,239,232,.3);padding-top:10px">CONTESTED — Weinshall-Margel &amp; Shapard (2011) blame case ordering; ego-depletion replications ran near zero (Hagger et al., 2016). The tidy curve wobbles; the design lesson stands: don&rsquo;t stack decisions.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1f 37% RULE ============ -->
+    <div class="dv-opt" id="1f" data-screen-label="1f Optimal Stopping">
+      <div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Optimal stopping — graph paper</div>
+      <div class="dv-card" style="width:450px">
+        <div style="background:#F4F1E7;background-image:linear-gradient(rgba(28,26,20,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(28,26,20,.07) 1px,transparent 1px);background-size:16px 16px;color:#1C1A14;padding:28px;display:flex;flex-direction:column;gap:16px">
+          <div style="font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.18em">OPTIMAL STOPPING &middot; GARDNER 1960 &middot; LINDLEY 1961</div>
+          <div style="font:italic 700 44px/1 'Bodoni Moda',serif">Stop at 37<span style="font-style:normal">%</span>.</div>
+          <div style="font:400 12px/1.5 'IBM Plex Mono',monospace;color:rgba(28,26,20,.7)">1/e &asymp; 0.368 &mdash; the mathematics of when to quit looking</div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;background:rgba(244,241,231,.85);border:1px solid #1C1A14;padding:14px">
+            <div style="display:flex;gap:2px">
+              <div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:linear-gradient(45deg,transparent 42%,#1C1A14 42% 58%,transparent 58%)"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:#FFFDF6"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:#FFFDF6"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:#FFFDF6"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:#FFFDF6"></div><div style="width:10px;height:10px;border:1px solid #1C1A14;background:#FFFDF6"></div><div style="width:10px;height:10px;border:2px solid #1C1A14;background:#C9A227"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div><div style="width:10px;height:10px;border:1px dotted rgba(28,26,20,.45);background:transparent"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:9fr 6fr 9fr;gap:6px;font:600 8.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.06em">
+              <div style="border-top:2px solid #1C1A14;padding-top:5px">LOOK — 37%, SET THE BAR ONLY</div>
+              <div style="border-top:2px solid #C9A227;padding-top:5px;color:#8A6E14">LEAP — FIRST TO BEAT IT</div>
+              <div style="border-top:2px dotted rgba(28,26,20,.45);padding-top:5px;color:rgba(28,26,20,.55)">NEVER SEEN. FINE.</div>
+            </div>
+          </div>
+
+          <div style="font:400 12px/1.6 'Archivo',sans-serif">See candidates in sequence, no going back: observe the first 37% only to calibrate, then commit to the first one better than all of them. No strategy on earth does better.</div>
+          <div style="font:400 11px/1.6 'IBM Plex Mono',monospace;color:rgba(28,26,20,.8)">ROBBINS 1952 &rarr; GITTINS 1979 — bandit problems put a literal price on trying something new.</div>
+          <div style="font:400 11px/1.6 'IBM Plex Mono',monospace;color:rgba(28,26,20,.8)">BELLMAN 1957 names the enemy: the <span style="font-weight:600">curse of dimensionality</span>. Each added factor multiplies the space to search. &ldquo;Consider everything&rdquo; is not diligence; it is impossible.</div>
+
+          <sc-if value="{{ showFootnotes }}" hint-placeholder-val="{{ true }}">
+            <div style="font:400 9.5px/1.55 'IBM Plex Mono',monospace;color:rgba(28,26,20,.65);border-top:1px dashed rgba(28,26,20,.4);padding-top:10px">FIELD GUIDE — Christian &amp; Griffiths, Algorithms to Live By, 2016. Simon&rsquo;s satisficing (1956) is the human port of the same math.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1g FIELD MANUAL ============ -->
+    <div class="dv-opt" id="1g" data-screen-label="1g Field Manual">
+      <div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>The fixes — emergency safety card</div>
+      <div class="dv-card" style="width:500px">
+        <div style="background:#FBF8F3;color:#101010;display:flex;flex-direction:column">
+          <div style="height:14px;background:repeating-linear-gradient(45deg,#FF4F00 0 12px,#101010 12px 24px)"></div>
+          <div style="padding:24px 26px 22px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font:400 40px/1 'Anton',sans-serif;color:#FF4F00">IN CASE OF INDECISION</div>
+              <div style="font:500 9.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.14em">FIELD PROCEDURES &middot; COMPILED FROM THE LITERATURE &middot; REV. 7</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;border:2px solid #101010;padding:10px">
+                <div style="width:46px;height:46px;border:2px solid #101010;position:relative"><div style="position:absolute;left:6px;right:6px;top:60%;border-top:3px solid #101010"></div><div style="position:absolute;left:50%;top:10px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#FF4F00"></div></div>
+                <div><div style="font:700 12.5px/1.3 'Archivo',sans-serif">01 &mdash; SET THE BAR, THEN SATISFICE</div><div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(16,16,16,.75)">SIMON, 1956. Define &ldquo;good enough&rdquo; before you look. Take the first option that clears it.</div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;border:2px solid #101010;padding:10px">
+                <div style="width:46px;height:46px;border:2px solid #101010;display:flex;align-items:center;justify-content:center;gap:3px"><div style="width:7px;height:7px;border-radius:50%;background:#FF4F00"></div><div style="width:7px;height:7px;border-radius:50%;background:#FF4F00"></div><div style="width:7px;height:7px;border-radius:50%;background:#FF4F00"></div><div style="width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(16,16,16,.4)"></div><div style="width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(16,16,16,.4)"></div></div>
+                <div><div style="font:700 12.5px/1.3 'Archivo',sans-serif">02 &mdash; CUT THE SET TO FIVE</div><div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(16,16,16,.75)">IYENGAR 2000; THALER &amp; SUNSTEIN 2008. Overload is a design failure. Five options max; let defaults choose the rest.</div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;border:2px solid #101010;padding:10px">
+                <div style="width:46px;height:46px;border:2px solid #101010;display:flex;align-items:center;justify-content:center;gap:5px"><div style="width:12px;height:26px;background:#FF4F00"></div><div style="width:12px;height:26px;border:2px solid #101010"></div></div>
+                <div><div style="font:700 12.5px/1.3 'Archivo',sans-serif">03 &mdash; NAME THE DOOR</div><div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(16,16,16,.75)">BEZOS, 2015 LETTER. Two-way door: decide at ~70% of the information. One-way door: slow is allowed.</div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;border:2px solid #101010;padding:10px">
+                <div style="width:46px;height:46px;border:2px solid #101010;position:relative"><div style="position:absolute;inset:8px;border-radius:50%;border:2px solid #101010"></div><div style="position:absolute;left:50%;top:50%;width:2px;height:11px;background:#FF4F00;transform-origin:top center;transform:rotate(40deg)"></div><div style="position:absolute;left:50%;top:50%;width:2px;height:8px;background:#101010;transform-origin:top center;transform:rotate(-70deg)"></div></div>
+                <div><div style="font:700 12.5px/1.3 'Archivo',sans-serif">04 &mdash; TIMEBOX THE LOOP</div><div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(16,16,16,.75)">BOYD. Tempo is a weapon. Minor calls get a two-minute clock; when it rings, the leading option wins.</div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;border:2px solid #101010;padding:10px">
+                <div style="width:46px;height:46px;border:2px solid #101010;display:flex;align-items:center;justify-content:center"><div style="width:24px;height:24px;border-radius:50%;border:2.5px solid #FF4F00;display:flex;align-items:center;justify-content:center"><div style="width:6px;height:6px;border-radius:50%;background:#101010"></div></div></div>
+                <div><div style="font:700 12.5px/1.3 'Archivo',sans-serif">05 &mdash; SPIN A COIN, HEAR THE FLINCH</div><div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(16,16,16,.75)">PIET HEIN&rsquo;S OLD TRICK — while it&rsquo;s in the air you notice which side you&rsquo;re rooting for. LEVITT, 2021: coin-nudged changers were happier six months on.</div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;border:2px solid #101010;padding:10px">
+                <div style="width:46px;height:46px;border:2px solid #101010;display:flex;align-items:center;justify-content:center"><div style="width:22px;height:22px;background:#FF4F00;transform:rotate(45deg);display:flex;align-items:center;justify-content:center"><div style="transform:rotate(-45deg);font:700 14px/1 'Archivo',sans-serif;color:#FBF8F3">!</div></div></div>
+                <div><div style="font:700 12.5px/1.3 'Archivo',sans-serif">06 &mdash; RUN THE PREMORTEM</div><div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(16,16,16,.75)">KLEIN, 2007. &ldquo;It&rsquo;s a year later and it failed — why?&rdquo; The two factors that matter will out themselves.</div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;border:2px solid #101010;padding:10px">
+                <div style="width:46px;height:46px;border:2px solid #101010;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 7px"><div style="height:5px;background:#FF4F00"></div><div style="height:5px;background:rgba(16,16,16,.35)"></div><div style="height:5px;background:rgba(16,16,16,.35)"></div></div>
+                <div><div style="font:700 12.5px/1.3 'Archivo',sans-serif">07 &mdash; TRIAGE THE REST</div><div style="font:400 10.5px/1.55 'IBM Plex Mono',monospace;color:rgba(16,16,16,.75)">LARREY, 1790s. Forty criteria collapse into one sorting question. Choose yours before the casualties arrive.</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#101010;color:#FBF8F3;padding:14px 26px;font:400 17px/1.35 'Anton',sans-serif;letter-spacing:.04em">DELIBERATION IS A COST. SPEND IT ONLY WHERE DOORS LOCK.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="dv-next">Try next: &ldquo;give me 3 app ideas out of these&rdquo; &middot; &ldquo;push <a class="dv-oid" href="#1d">1d</a> into a full interactive HUD prototype&rdquo; &middot; &ldquo;more like <a class="dv-oid" href="#1g">1g</a> but calmer&rdquo; &middot; &ldquo;merge <a class="dv-oid" href="#1f">1f</a> + <a class="dv-oid" href="#1g">1g</a> into one decision tool&rdquo;</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;showFootnotes&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Content&quot; },
+  &quot;animate&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Motion&quot; }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    const animate = this.props.animate ?? true;
+    const showFootnotes = this.props.showFootnotes ?? true;
+
+    const radarSweep = React.createElement('div', {
+      style: {
+        position: 'absolute', inset: 0, borderRadius: '50%',
+        background: 'conic-gradient(from 0deg, rgba(59,240,125,0.5), rgba(59,240,125,0.08) 70deg, transparent 90deg, transparent 360deg)',
+        animation: animate ? 'dcSweep 4.5s linear infinite' : 'none',
+        opacity: animate ? 1 : 0.5
+      }
+    });
+
+    const buridanPulse = React.createElement('div', {
+      style: {
+        position: 'absolute', left: '50%', top: '50%',
+        width: '80px', height: '80px', margin: '-40px 0 0 -40px',
+        border: '1px solid rgba(25,19,9,0.55)',
+        transform: 'rotate(45deg)',
+        animation: animate ? 'dcPulse 2.8s ease-out infinite' : 'none',
+        opacity: animate ? 1 : 0.35
+      }
+    });
+
+    return { showFootnotes, radarSweep, buridanPulse };
+  }
+}
+</script>
+</body>
+</html>
