@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'fogcutter-v1';
+const CACHE = 'fogcutter-v2';
 const SHELL = [
   './',
   './index.html',

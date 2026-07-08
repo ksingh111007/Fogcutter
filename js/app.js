@@ -43,6 +43,7 @@ function defaults() {
 
 let state = load();
 let holdIv = null, coinSpinning = false, coinNote = COIN_NOTE, noticeTo = null, lockTo = null, coinTo = null;
+let resetArmed = false, resetTo = null;
 
 function load() {
   try {
@@ -98,7 +99,7 @@ function firstrunHTML() {
   return `<div class="scr" style="gap:14px;padding:12px 26px 16px">
     <div class="eyebrow hot">FIRST RUN &middot; 60 SECONDS, TOPS</div>
     <div class="display">EMPTY YOUR HEAD.<br>WE’LL SORT IT LATER.</div>
-    <div class="mono-cap" style="font-size:11px;line-height:1.7;color:var(--ink55)">One line each. No order, no due dates,<br>no priorities — triage handles that.</div>
+    <div class="mono-cap" style="font-size:12.5px;line-height:1.7;color:var(--ink55)">One line each. No order, no due dates,<br>no priorities — triage handles that.</div>
     <div style="display:flex;gap:8px">
       <input id="draft" class="input" type="text" placeholder="One thing circling your head…" autocomplete="off">
       <div class="btn addbtn" data-act="add">ADD</div>
@@ -119,11 +120,11 @@ function tonightHTML() {
     <div class="eyebrow hot">CLEAR WINDOW &middot; ${nowHM()}</div>
     <div class="display">TOMORROW,<br>DECIDED TONIGHT.</div>
     <div class="gradcard" style="padding:14px;display:flex;flex-direction:column;gap:8px">
-      <div style="font:500 9px/1 var(--mono);letter-spacing:.16em;color:var(--ink55)">THE SORTING QUESTION</div>
-      <div style="font:600 14px/1.4 var(--body)">What dies without care tomorrow?</div>
+      <div style="font:500 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink55)">THE SORTING QUESTION</div>
+      <div style="font:600 15.5px/1.4 var(--body)">What dies without care tomorrow?</div>
       <div class="cream" style="display:flex;align-items:center;gap:10px;padding:11px 13px;min-height:44px">
         <div class="diamond"></div>
-        <div style="font:600 14px/1.3 var(--body)">${esc(morningTask())}</div>
+        <div style="font:600 15.5px/1.3 var(--body)">${esc(morningTask())}</div>
       </div>
       <input id="why" class="underline-input" type="text" value="${esc(s.why)}" placeholder="Why it matters — one line for fog-you…" autocomplete="off">
     </div>
@@ -148,7 +149,7 @@ function morningHTML() {
   if (!s.locked) {
     return `<div class="scr" style="padding:12px 26px 16px">${head}
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
-        <div style="font:500 10px/1 var(--mono);letter-spacing:.2em;color:var(--accent)">FOG WITHOUT A PLAN</div>
+        <div style="font:500 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--accent)">FOG WITHOUT A PLAN</div>
         <div class="display d34">NOTHING WAS<br>LOCKED<br>LAST NIGHT.</div>
         <div class="mono-cap">No blame. But fog-hours<br>don’t get to improvise.</div>
       </div>
@@ -161,8 +162,8 @@ function morningHTML() {
   }
   if (s.mPhase === 'countdown') {
     const quote = s.why.trim() ? `<div class="quote">
-        <div style="font:400 13px/1.6 var(--body);color:var(--ink85)">“${esc(s.why)}”</div>
-        <div style="font:500 8.5px/1 var(--mono);letter-spacing:.14em;color:var(--ink45)">— YOU, LAST NIGHT, CLEAR-HEADED</div>
+        <div style="font:400 14.5px/1.6 var(--body);color:var(--ink85)">“${esc(s.why)}”</div>
+        <div style="font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--ink45)">— YOU, LAST NIGHT, CLEAR-HEADED</div>
       </div>` : '';
     return `<div class="scr" style="padding:12px 26px 16px">${head}
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
@@ -183,18 +184,18 @@ function morningHTML() {
   if (s.mPhase === 'running') {
     return `<div class="scr" style="padding:12px 26px 16px">${head}
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
-        <div class="glow" style="font:500 10px/1 var(--mono);letter-spacing:.2em;color:var(--accent)">IGNITED &middot; JUST THE FIRST TWO MINUTES</div>
+        <div class="glow" style="font:500 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--accent)">IGNITED &middot; JUST THE FIRST TWO MINUTES</div>
         <div class="display d34">${esc(morningTask())}</div>
         <div class="stepcard">
           <div style="flex:1">
-            <div style="font:500 8.5px/1 var(--mono);letter-spacing:.16em;color:var(--accent-soft);margin-bottom:6px">STEP ${s.stepIdx + 1} OF ${STEPS.length} &middot; ONLY THIS EXISTS</div>
-            <div style="font:600 15px/1.3 var(--body)">${esc(STEPS[s.stepIdx])}</div>
+            <div style="font:500 10px/1 var(--mono);letter-spacing:.16em;color:var(--accent-soft);margin-bottom:6px">STEP ${s.stepIdx + 1} OF ${STEPS.length} &middot; ONLY THIS EXISTS</div>
+            <div style="font:600 16.5px/1.3 var(--body)">${esc(STEPS[s.stepIdx])}</div>
           </div>
           <div class="microbtn" data-act="nextStep">NEXT</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <div class="runtrack"><div id="runfill" style="width:${Math.round(s.runSecs / RUN_TOTAL * 100)}%"></div></div>
-          <div style="display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:var(--ink50)"><span id="runlabel">${fmt(s.runSecs)} / 2:00</span><span>AT 2:00 THIS COUNTS AS DONE</span></div>
+          <div style="display:flex;justify-content:space-between;font:500 11px/1 var(--mono);color:var(--ink50)"><span id="runlabel">${fmt(s.runSecs)} / 2:00</span><span>AT 2:00 THIS COUNTS AS DONE</span></div>
         </div>
         <div class="mono-cap" style="color:var(--ink55)">Momentum does the rest. It always does.</div>
       </div>
@@ -228,7 +229,7 @@ function stallHTML() {
     return `<div class="scr" style="gap:14px;padding:12px 24px 16px">
       <div class="eyebrow dim">STALL DETECTED &middot; CLOCK RUNNING</div>
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
-        <div style="font:500 10px/1 var(--mono);letter-spacing:.2em;color:var(--accent)">THE CLOCK DECIDED</div>
+        <div style="font:500 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--accent)">THE CLOCK DECIDED</div>
         <div class="display d36">${esc(OPTS[s.leader])}</div>
         <div class="mono-cap">A MEDIOCRE DECISION, MADE.<br>BEATS A PERFECT ONE, PENDING.</div>
       </div>
@@ -242,7 +243,7 @@ function stallHTML() {
       <div class="ring" id="ring" style="background:conic-gradient(var(--accent) 0 ${pct}%,var(--ink15) ${pct}% 100%)">
         <div class="ring-in">
           <div style="font:400 40px/1 var(--display)" id="stallnum">${fmt(s.stallSecs)}</div>
-          <div style="font:500 8px/1 var(--mono);letter-spacing:.16em;color:var(--ink50)">UNTIL IT’S DECIDED</div>
+          <div style="font:500 9px/1 var(--mono);letter-spacing:.16em;color:var(--ink50)">UNTIL IT’S DECIDED</div>
         </div>
       </div>
     </div>
@@ -256,8 +257,8 @@ function stallHTML() {
     <div style="margin-top:auto;display:flex;align-items:center;gap:14px;border-top:1px dashed var(--ink25);padding-top:14px">
       <div class="coin ${coinSpinning ? 'spin' : ''}" data-act="flip"><div style="font:400 20px/1 var(--display);color:#14110C">?</div></div>
       <div style="flex:1">
-        <div style="font:600 13px/1.3 var(--body)">Dead even? Tap the coin.</div>
-        <div style="font:400 9.5px/1.5 var(--mono);color:var(--ink50)">${esc(coinNote)}</div>
+        <div style="font:600 14.5px/1.3 var(--body)">Dead even? Tap the coin.</div>
+        <div style="font:400 11px/1.5 var(--mono);color:var(--ink50)">${esc(coinNote)}</div>
       </div>
     </div>
   </div>`;
@@ -270,7 +271,7 @@ function triageHTML() {
   const wait = s.items.filter((it) => it.status === 'wait');
   const empty = unsorted.length === 0 ? `<div style="border:1px dashed var(--ink30);border-radius:9px;padding:22px 16px;text-align:center;display:flex;flex-direction:column;gap:8px">
       <div style="font:400 20px/1.1 var(--display);color:var(--ink70)">INBOX EMPTY.</div>
-      <div style="font:400 10px/1.6 var(--mono);color:var(--ink45)">NOTHING TO SORT. GO OUTSIDE.</div>
+      <div style="font:400 11.5px/1.6 var(--mono);color:var(--ink45)">NOTHING TO SORT. GO OUTSIDE.</div>
     </div>` : '';
   return `<div class="scr" style="gap:14px;padding:12px 24px 16px">
     <div class="eyebrow dim">TRIAGE &middot; ${unsorted.length} UNSORTED</div>
@@ -281,10 +282,10 @@ function triageHTML() {
       ${unsorted.map((it) => `<div class="gradcard trow">
         <div style="display:flex;align-items:center;gap:8px">
           <div data-act="edit" data-id="${it.id}" style="cursor:pointer;flex:1;display:flex;flex-direction:column;gap:4px">
-            <div style="font:400 13px/1.3 var(--body)">${esc(it.name)}</div>
+            <div style="font:400 15px/1.3 var(--body)">${esc(it.name)}</div>
             ${it.reason
-              ? `<div style="font:500 9px/1.4 var(--mono);letter-spacing:.06em;color:var(--accent-soft)">WHY: ${esc(it.reason.toUpperCase())}</div>`
-              : `<div style="font:400 8.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink38)">NO REASON YET &middot; TAP TO NAME ONE</div>`}
+              ? `<div style="font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--accent-soft)">WHY: ${esc(it.reason.toUpperCase())}</div>`
+              : `<div style="font:400 10px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink38)">NO REASON YET &middot; TAP TO NAME ONE</div>`}
           </div>
           <div class="tbtn today" data-act="today" data-id="${it.id}">TODAY</div>
           <div class="tbtn wait" data-act="wait" data-id="${it.id}">WAIT</div>
@@ -298,15 +299,15 @@ function triageHTML() {
     </div>
     <div style="display:flex;flex-direction:column;gap:6px">
       <div class="sorthead" style="color:var(--accent)">DIES TODAY &middot; MAX 3</div>
-      ${today.map((it) => `<div class="cream" data-act="unsort" data-id="${it.id}" style="cursor:pointer;padding:11px 13px;font:600 13px/1.3 var(--body);min-height:40px;display:flex;align-items:center">${esc(it.name)}</div>`).join('')}
+      ${today.map((it) => `<div class="cream" data-act="unsort" data-id="${it.id}" style="cursor:pointer;padding:11px 13px;font:600 15px/1.3 var(--body);min-height:44px;display:flex;align-items:center">${esc(it.name)}</div>`).join('')}
     </div>
     <div style="display:flex;flex-direction:column;gap:6px">
       <div class="sorthead" style="color:var(--ink50)">CAN WAIT</div>
       ${wait.map((it) => `<div class="waitrow" data-act="unsort" data-id="${it.id}">${esc(it.name)}</div>`).join('')}
     </div>
     <div class="grave">
-      <div style="font:400 11px/1.3 var(--mono);color:var(--ink55)">${s.graveyard} things let die so far.</div>
-      <div style="font:500 8.5px/1 var(--mono);letter-spacing:.1em;color:var(--ink40)">NOTHING HAPPENED.</div>
+      <div style="font:400 12.5px/1.3 var(--mono);color:var(--ink55)">${s.graveyard} things let die so far.</div>
+      <div style="font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--ink40)">NOTHING HAPPENED.</div>
     </div>
   </div>`;
 }
@@ -315,23 +316,26 @@ function manualHTML() {
   const card = (n, t, b) => `<div class="haircard mancard">
     <div class="mannum">${n}</div>
     <div style="display:flex;flex-direction:column;gap:4px">
-      <div style="font:600 12.5px/1.3 var(--body)">${t}</div>
-      <div style="font:400 10px/1.6 var(--mono);color:var(--ink60)">${b}</div>
+      <div style="font:600 14px/1.3 var(--body)">${t}</div>
+      <div style="font:400 12px/1.6 var(--mono);color:var(--ink60)">${b}</div>
     </div>
   </div>`;
   return `<div class="scr" style="gap:12px;padding:12px 26px 16px">
     <div class="eyebrow hot">THE MANUAL &middot; 90 SECONDS</div>
     <div class="display">HOW TO CUT FOG.</div>
-    ${card('01', 'TONIGHT', 'Plan tomorrow while your head is clear. Three slots, two swaps, one lock. After midnight it cannot be reopened.')}
-    ${card('02', 'MORNING', 'A countdown starts the first task by itself. Don’t start — just fail to stop it. The first two minutes count as done.')}
-    ${card('03', 'STALL', 'Frozen between two options? The clock crowns the leader at zero. Dead even? Spin the coin and notice the flinch — that’s your answer.')}
-    ${card('04', 'TRIAGE', 'One question sorts everything: what dies without care today? Max three. Can’t name a reason to keep something? Let it die. The graveyard is a trophy shelf.')}
-    ${card('05', 'WHY', 'Any task can carry one line from clear-you. When fog-you asks “why bother,” the answer is already written.')}
+    ${card('01', 'TONIGHT', 'Pick tomorrow’s three tasks tonight, while your head is still clear. You get two swaps, then it locks — and stays locked.')}
+    ${card('02', 'MORNING', 'A countdown starts your first task for you. You don’t have to begin — just don’t stop it. Two minutes in, it counts as done.')}
+    ${card('03', 'STALL', 'Stuck between two options? Tap whichever is winning and let the clock run out. Still torn? Flip the coin and notice which side you were rooting for.')}
+    ${card('04', 'TRIAGE', 'Sort your list with one question: what dies without care today? Keep three at most. Can’t say why something should stay? Let it go — the graveyard keeps score, proudly.')}
+    ${card('05', 'WHY', 'Add one line to any task about why it matters. On a foggy morning, that note from last night answers “why bother.”')}
     <div class="cream" style="padding:13px 15px;display:flex;flex-direction:column;gap:6px;box-shadow:none">
-      <div style="font:600 9px/1 var(--mono);letter-spacing:.16em;color:var(--accent)">WHAT THIS APP REFUSES TO DO</div>
-      <div style="font:400 10px/1.7 var(--mono)">NO SNOOZE. NO FOURTH OPTION. NO REOPENING A LOCKED PLAN. NO GUILT STREAKS.</div>
+      <div style="font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--accent)">WHAT THIS APP REFUSES TO DO</div>
+      <div style="font:400 11.5px/1.7 var(--mono)">NO SNOOZE. NO FOURTH OPTION. NO REOPENING A LOCKED PLAN. NO GUILT STREAKS.</div>
     </div>
-    <div class="btn btn-cta" style="margin-top:auto;min-height:54px;font-size:19px" data-act="manual">GOT IT</div>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+      <div class="btn resetbtn ${resetArmed ? 'armed' : ''}" data-act="reset">${resetArmed ? 'SURE? TAP AGAIN — EVERYTHING GOES' : 'RESET · WIPE ALL DATA'}</div>
+      <div class="btn btn-cta" style="min-height:54px;font-size:19px" data-act="manual">GOT IT</div>
+    </div>
   </div>`;
 }
 
@@ -339,7 +343,7 @@ function manualHTML() {
 function renderScreen() {
   const map = { firstrun: firstrunHTML, tonight: tonightHTML, morning: morningHTML, stall: stallHTML, triage: triageHTML, manual: manualHTML };
   $('screen').innerHTML = (map[state.screen] || morningHTML)();
-  $('chip-manual').textContent = state.screen === 'manual' ? '✕ CLOSE' : '? MANUAL';
+  $('chip-manual').textContent = state.screen === 'manual' ? '✕' : '?';
   renderNav();
   bind();
 }
@@ -422,9 +426,22 @@ const ACTS = {
     if (meta) meta.content = light ? '#F5F1E6' : '#14110C';
   },
   manual() {
+    resetArmed = false;
     if (state.screen === 'manual') { state.screen = state.prevScreen || 'morning'; }
     else { state.prevScreen = state.screen; state.screen = 'manual'; }
     save(); renderScreen();
+  },
+  reset() {
+    if (!resetArmed) {
+      resetArmed = true;
+      renderScreen();
+      clearTimeout(resetTo);
+      resetTo = setTimeout(() => { resetArmed = false; if (state.screen === 'manual') renderScreen(); }, 3000);
+      return;
+    }
+    clearTimeout(resetTo);
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    location.reload();
   },
   add() { addTask(); },
   continue() {

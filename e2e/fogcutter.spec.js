@@ -212,9 +212,30 @@ test('manual: opens from the chip, returns to the previous screen', async ({ pag
   await page.goto('/');
   await page.locator('#chip-manual').click();
   await expect(page.getByText('HOW TO CUT FOG.')).toBeVisible();
-  await expect(page.locator('#chip-manual')).toHaveText('✕ CLOSE');
+  await expect(page.locator('#chip-manual')).toHaveText('✕');
   await page.locator('.btn-cta[data-act="manual"]').click();
   await expect(page.locator('#stallnum')).toBeVisible(); // back on stall
+});
+
+test('reset: two-tap wipe in the manual returns to first run', async ({ page }) => {
+  // build real state through the UI (not via seed, which re-applies on reload)
+  await page.goto('/');
+  await page.fill('#draft', 'Something to wipe');
+  await page.press('#draft', 'Enter');
+  await page.locator('[data-act="continue"]').click();
+  await expect(page.locator('.display')).toContainText('TOMORROW,');
+
+  await page.locator('#chip-manual').click();
+  const reset = page.locator('[data-act="reset"]');
+  await expect(reset).toContainText('RESET · WIPE ALL DATA');
+  await reset.click(); // first tap arms
+  await expect(reset).toContainText('SURE? TAP AGAIN');
+  await reset.click(); // second tap wipes and reloads
+
+  await expect(page.getByText('EMPTY YOUR HEAD.')).toBeVisible();
+  await expect(page.locator('.caprow')).toHaveCount(0);
+  await expect(page.locator('[data-act="continue"]')).toHaveClass(/off/);
+  expect(await page.evaluate(() => localStorage.getItem('fogcutter-state'))).toBeNull();
 });
 
 test('day boundary: swaps replenish after local midnight', async ({ page }) => {
