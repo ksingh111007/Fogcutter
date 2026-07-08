@@ -1,0 +1,12 @@
+{
+  "name": "fogcutter",
+  "private": true,
+  "description": "A decision prosthetic for foggy brains — static PWA",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  }
+}
