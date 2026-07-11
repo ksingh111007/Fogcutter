@@ -43,7 +43,7 @@ function defaults() {
 
 let state = load();
 let holdIv = null, coinSpinning = false, coinNote = COIN_NOTE, noticeTo = null, lockTo = null, coinTo = null;
-let resetArmed = false, resetTo = null;
+let resetArmed = false, resetTo = null, manualOpen = null;
 
 function load() {
   try {
@@ -312,22 +312,30 @@ function triageHTML() {
   </div>`;
 }
 
+const MANUAL_CARDS = [
+  ['TONIGHT', 'Pick tomorrow’s three tasks while your head is clear. Two swaps, then it locks — and stays locked.'],
+  ['MORNING', 'A countdown starts your first task for you. Just don’t stop it. Two minutes in, it counts as done.'],
+  ['STALL', 'Torn between two options? The clock crowns whichever is leading at zero. Still stuck? Flip the coin.'],
+  ['TRIAGE', 'One question sorts everything: what dies without care today? Keep three at most. Let the rest go.'],
+  ['WHY', 'Add one line to any task about why it matters — written by clear-you, for fog-you.']
+];
+
 function manualHTML() {
-  const card = (n, t, b) => `<div class="haircard mancard">
-    <div class="mannum">${n}</div>
-    <div style="display:flex;flex-direction:column;gap:4px">
-      <div style="font:600 14px/1.3 var(--body)">${t}</div>
-      <div style="font:400 12px/1.6 var(--mono);color:var(--ink60)">${b}</div>
+  const card = (pair, i) => {
+    const open = manualOpen === i;
+    return `<div class="haircard mancard" data-act="mancard" data-i="${i}" style="cursor:pointer;flex-direction:column;gap:0">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="mannum">0${i + 1}</div>
+      <div style="font:600 14px/1.3 var(--body);flex:1">${pair[0]}</div>
+      <div style="font:400 16px/1 var(--mono);color:var(--ink40)">${open ? '−' : '+'}</div>
     </div>
+    ${open ? `<div class="manbody">${pair[1]}</div>` : ''}
   </div>`;
+  };
   return `<div class="scr" style="gap:12px;padding:12px 26px 16px">
     <div class="eyebrow hot">THE MANUAL &middot; 90 SECONDS</div>
     <div class="display">HOW TO CUT FOG.</div>
-    ${card('01', 'TONIGHT', 'Pick tomorrow’s three tasks tonight, while your head is still clear. You get two swaps, then it locks — and stays locked.')}
-    ${card('02', 'MORNING', 'A countdown starts your first task for you. You don’t have to begin — just don’t stop it. Two minutes in, it counts as done.')}
-    ${card('03', 'STALL', 'Stuck between two options? Tap whichever is winning and let the clock run out. Still torn? Flip the coin and notice which side you were rooting for.')}
-    ${card('04', 'TRIAGE', 'Sort your list with one question: what dies without care today? Keep three at most. Can’t say why something should stay? Let it go — the graveyard keeps score, proudly.')}
-    ${card('05', 'WHY', 'Add one line to any task about why it matters. On a foggy morning, that note from last night answers “why bother.”')}
+    ${MANUAL_CARDS.map(card).join('')}
     <div class="cream" style="padding:13px 15px;display:flex;flex-direction:column;gap:6px;box-shadow:none">
       <div style="font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--accent)">WHAT THIS APP REFUSES TO DO</div>
       <div style="font:400 11.5px/1.7 var(--mono)">NO SNOOZE. NO FOURTH OPTION. NO REOPENING A LOCKED PLAN. NO GUILT STREAKS.</div>
@@ -427,9 +435,15 @@ const ACTS = {
   },
   manual() {
     resetArmed = false;
+    manualOpen = null;
     if (state.screen === 'manual') { state.screen = state.prevScreen || 'morning'; }
     else { state.prevScreen = state.screen; state.screen = 'manual'; }
     save(); renderScreen();
+  },
+  mancard(d) {
+    const i = +d.i;
+    manualOpen = manualOpen === i ? null : i;
+    renderScreen();
   },
   reset() {
     if (!resetArmed) {

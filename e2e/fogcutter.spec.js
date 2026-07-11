@@ -217,6 +217,33 @@ test('manual: opens from the chip, returns to the previous screen', async ({ pag
   await expect(page.locator('#stallnum')).toBeVisible(); // back on stall
 });
 
+test('manual: cards expand one at a time and fit without scrolling', async ({ page }) => {
+  await seed(page, { screen: 'morning' });
+  await page.goto('/');
+  await page.locator('#chip-manual').click();
+
+  await expect(page.locator('.manbody')).toHaveCount(0); // all collapsed
+  const cards = page.locator('[data-act="mancard"]');
+  await cards.nth(1).click();
+  await expect(page.locator('.manbody')).toHaveCount(1);
+  await expect(page.locator('.manbody')).toContainText('A countdown starts your first task');
+
+  await cards.nth(3).click(); // accordion: opening another closes the first
+  await expect(page.locator('.manbody')).toHaveCount(1);
+  await expect(page.locator('.manbody')).toContainText('what dies without care today');
+
+  await cards.nth(3).click(); // tap again collapses
+  await expect(page.locator('.manbody')).toHaveCount(0);
+
+  // collapsed manual must fit the viewport: GOT IT visible without scrolling
+  const gotIt = page.locator('.btn-cta[data-act="manual"]');
+  await expect(gotIt).toBeInViewport();
+  expect(await page.evaluate(() => {
+    const scr = document.querySelector('.scr');
+    return scr.scrollHeight <= scr.clientHeight + 1;
+  })).toBe(true);
+});
+
 test('reset: two-tap wipe in the manual returns to first run', async ({ page }) => {
   // build real state through the UI (not via seed, which re-applies on reload)
   await page.goto('/');

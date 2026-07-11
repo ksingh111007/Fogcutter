@@ -385,8 +385,14 @@ input::placeholder { color: inherit; opacity: .4 }
 .reason-edit { display: flex; gap: 6px; animation: fcRise .18s ease-out }
 
 /* ---- manual ---- */
-.mancard { display: flex; gap: 12px; padding: 12px 14px }
-.mannum { font: 400 20px/1 var(--display); color: var(--accent); flex: none }
+.mancard { display: flex; gap: 12px; padding: 12px 14px; user-select: none }
+.mannum { font: 400 20px/1 var(--display); color: var(--accent); flex: none; width: 26px }
+.manbody {
+  font: 400 12px/1.6 var(--mono);
+  color: var(--ink60);
+  margin: 8px 0 2px 38px;
+  animation: fcRise .18s ease-out;
+}
 
 .resetbtn {
   border: 1px dashed var(--ink30);
@@ -441,7 +447,7 @@ input::placeholder { color: inherit; opacity: .4 }
 
 /* ---- motion: deliberately mechanical; honor reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
-  .scr, .cdnum, .quote, .reason-edit, .toast { animation: none !important }
+  .scr, .cdnum, .quote, .reason-edit, .toast, .manbody { animation: none !important }
   .glow, .coin.spin { animation: none !important }
   #runfill, #holdfill, .opt { transition: none !important }
 }
